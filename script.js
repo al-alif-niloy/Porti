@@ -48,12 +48,46 @@ ScrollReveal().reveal('.home-content p, .about-content', { origin: 'right' });
 
 // typed js
 const typed = new Typed('.multiple-text', {
-    strings: ['Frontend Developer', 'Web Designer', 'UI/UX Designer'],
+    strings: ['Frontend Developer', 'Angular Developer', 'React Developer', 'Next.js Developer'],
     typeSpeed: 100,
     backSpeed: 100,
     backDelay: 1000,
     loop: true
 });
+
+
+
+// ===== CONTACT FORM EMAIL =====
+
+(function () {
+  emailjs.init("Js0-o5AwzMPuQcVyG");
+})();
+
+const form = document.getElementById("contact-form");
+const statusText = document.getElementById("form-status");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  statusText.textContent = "Sending...";
+  statusText.style.color = "#22d3ee";
+
+  emailjs.sendForm(
+   "service_0b9e4s6",
+    "template_dtvqiqq",
+    this
+  ).then(() => {
+      statusText.textContent = "Message sent successfully ✅";
+      statusText.style.color = "lightgreen";
+      form.reset();
+    },
+    (error) => {
+      statusText.textContent = "Failed to send message ❌";
+      statusText.style.color = "red";
+      console.error(error);
+    });
+});
+
 
 
 
