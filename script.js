@@ -89,5 +89,21 @@ form.addEventListener("submit", function (e) {
 });
 
 
+// skill section
+const skills = document.querySelectorAll(".skill");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bar = entry.target.querySelector(".skill-bar span");
+      bar.style.width = entry.target.dataset.width;
+    }
+  });
+}, { threshold: 0.5 });
+
+skills.forEach(skill => observer.observe(skill));
+
+
+
 
 
